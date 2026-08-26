@@ -1,0 +1,5 @@
+Catat Request URL: http://localhost/pemweb-obe/
+Request Method: GET
+Status Code: 200 OK
+Content-Type:text/html
+waktu response: 646 ms (Waiting/TTFB: 642 ms, Receiving: 2 ms)
