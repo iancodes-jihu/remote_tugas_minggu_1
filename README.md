@@ -1,29 +1,42 @@
-# Praktikum Pemrograman Web - Minggu 1
+# Praktikum Pemrograman Web - Modul 02
 
-Repositori ini berisi proyek awal untuk Praktikum Pemrograman Web yang mencakup struktur HTML dasar dan petunjuk penyiapan server lokal menggunakan Laragon 5.
+Repositori ini berisi proyek individu untuk Praktikum Pemrograman Web yang mencakup struktur HTML5, hierarki heading, aksesibilitas gambar (`alt`), keterhubungan form label, serta petunjuk penyiapan server lokal menggunakan Laragon 5.
 
 ---
 
 ## 📚 Identitas Mata Kuliah
 
-| Detail!!          | Informasi                                   |
-| :---------------- | :------------------------------------------ |
-| **Mata Kuliah**   | Praktikum Pemrograman Web                   |
-| **Nama**          | Muhammad Andrian Syukur Ramadhan            |
-| **NPM**           | 2440304014                                  |
-| **Program Studi** | Teknik Komputer                             |
-| **Tugas**         | Minggu 1 - Inisialisasi Proyek & HTML Dasar |
-| **Status**        | Selesai                                     |
+| Detail            | Informasi                                             |
+| :---------------- | :---------------------------------------------------- |
+| **Mata Kuliah**   | Pemrograman Web (26TJ453127)                          |
+| **Nama**          | Muhammad Andrian Syukur Ramadhan                      |
+| **NPM**           | 2440304014                                            |
+| **Program Studi** | Sarjana Teknik Komputer                               |
+| **Tugas**         | Modul 02 - Struktur HTML5 dan Aksesibilitas Web Dasar |
+| **Status**        | Selesai                                               |
 
 ---
 
 ## 📝 Deskripsi Proyek
 
-Proyek sederhana ini dirancang sebagai langkah awal praktikum untuk memahami dasar-dasar pengembangan web. Proyek ini memuat:
+Proyek ini mengangkat topik **FloodWatch IoT - Monitoring Ketinggian Air dan Peringatan Dini Banjir Rob** untuk wilayah pesisir. Halaman web ini memuat:
 
-1. Kerangka HTML5 dasar yang valid dan terstruktur.
-2. Halaman web sederhana berisikan teks _"Praktikum Pemrograman Web"_.
-3. Konfigurasi server lokal menggunakan Laragon.
+1. **Header & Navigasi**: Logo beranda, judul sistem `<h1>`, dan tautan menu navigasi (`#about`, `#layanan`, `#kontak`).
+2. **Overview Sistem (`#about`)**: Deskripsi sistem peringatan dini beserta diagram sensor pendeteksi ketinggian air.
+3. **Data Sensor & Artikel (`#layanan`)**: Visualisasi grafik tren air laut dan kartu status node sensor pesisir (`.article`).
+4. **Form Kontak Darurat (`#kontak`)**: Form pelaporan dengan keterhubungan `<label for="email">` dan `<input id="email">`.
+5. **Footer**: Informasi hak cipta program studi.
+
+---
+
+## ✅ Catatan Fitur yang Selesai (Modul 02)
+
+- [x] Structure halaman terstruktur (`header`, `nav`, `main`, 3 `section`, 1 `article`, 1 `form`, dan `footer`).
+- [x] Hierarchy heading logis diawali `<h1>` $\rightarrow$ `<h2>` $\rightarrow$ `<h3>`.
+- [x] Penerapan 5 contoh `alt` text gambar (2 informatif, 2 dekoratif `alt=""`, 1 gambar link).
+- [x] Form kontak dengan `<label>` yang terhubung ke `<input>` melalui atribut `for` dan `id`.
+- [x] Pengujian navigasi urutan fokus keyboard menggunakan tombol `Tab`.
+- [x] Version control Git dengan branch `feature/struktur-home` dan commit bermakna.
 
 ---
 
