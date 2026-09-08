@@ -1,85 +1,60 @@
-# Praktikum Pemrograman Web - Modul 02
+# FloodWatch IoT - Sistem Monitoring Ketinggian Air & Peringatan Dini Banjir Rob
 
-Repositori ini berisi proyek individu untuk Praktikum Pemrograman Web yang mencakup struktur HTML5, hierarki heading, aksesibilitas gambar (`alt`), keterhubungan form label, serta petunjuk penyiapan server lokal menggunakan Laragon 5.
-
----
-
-## 📚 Identitas Mata Kuliah
-
-| Detail            | Informasi                                             |
-| :---------------- | :---------------------------------------------------- |
-| **Mata Kuliah**   | Pemrograman Web (26TJ453127)                          |
-| **Nama**          | Muhammad Andrian Syukur Ramadhan                      |
-| **NPM**           | 2440304014                                            |
-| **Program Studi** | Sarjana Teknik Komputer                               |
-| **Tugas**         | Modul 02 - Struktur HTML5 dan Aksesibilitas Web Dasar |
-| **Status**        | Selesai                                               |
+Repositori ini memuat berkas Milestone Proyek Individu Pertemuan 2 untuk Mata Kuliah **Pemrograman Web (26TJ453127)**, Program Studi Sarjana Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan. Proyek berfokus pada penyusunan struktur dokumen HTML5 semantik murni, hierarki heading logis, keterhubungan form masukan, pemenuhan aksesibilitas dasar (WCAG), serta penerapan Git flow.
 
 ---
 
-## 📝 Deskripsi Proyek
+## 📚 Identitas Mahasiswa
 
-Proyek ini mengangkat topik **FloodWatch IoT - Monitoring Ketinggian Air dan Peringatan Dini Banjir Rob** untuk wilayah pesisir. Halaman web ini memuat:
-
-1. **Header & Navigasi**: Logo beranda, judul sistem `<h1>`, dan tautan menu navigasi (`#about`, `#layanan`, `#kontak`).
-2. **Overview Sistem (`#about`)**: Deskripsi sistem peringatan dini beserta diagram sensor pendeteksi ketinggian air.
-3. **Data Sensor & Artikel (`#layanan`)**: Visualisasi grafik tren air laut dan kartu status node sensor pesisir (`.article`).
-4. **Form Kontak Darurat (`#kontak`)**: Form pelaporan dengan keterhubungan `<label for="email">` dan `<input id="email">`.
-5. **Footer**: Informasi hak cipta program studi.
-
----
-
-## ✅ Catatan Fitur yang Selesai (Modul 02)
-
-- [x] Structure halaman terstruktur (`header`, `nav`, `main`, 3 `section`, 1 `article`, 1 `form`, dan `footer`).
-- [x] Hierarchy heading logis diawali `<h1>` $\rightarrow$ `<h2>` $\rightarrow$ `<h3>`.
-- [x] Penerapan 5 contoh `alt` text gambar (2 informatif, 2 dekoratif `alt=""`, 1 gambar link).
-- [x] Form kontak dengan `<label>` yang terhubung ke `<input>` melalui atribut `for` dan `id`.
-- [x] Pengujian navigasi urutan fokus keyboard menggunakan tombol `Tab`.
-- [x] Version control Git dengan branch `feature/struktur-home` dan commit bermakna.
+| Parameter          | Keterangan                                                       |
+| :----------------- | :--------------------------------------------------------------- |
+| **Mata Kuliah**    | Pemrograman Web (26TJ453127)                                     |
+| **Nama Mahasiswa** | Muhammad Andrian Syukur Ramadhan                                 |
+| **NPM**            | 2440304014                                                       |
+| **Program Studi**  | Sarjana Teknik Komputer                                          |
+| **Milestone**      | Tugas 2 - Struktur Halaman Proyek Individu & Aksesibilitas Dasar |
+| **Status Uji**     | Terverifikasi di Localhost & Selesai                             |
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## 📝 Deskripsi & Konteks Proyek
 
-- **HTML5**: Struktur utama halaman web.
-- **CSS3**: Desain tampilan responsif (menggunakan _system font fallback_).
-- **Laragon 5**: Server lokal (_Local Development Environment_) berbasis Apache/Nginx.
-- **Git & GitHub**: Version control system untuk pelacakan kode.
+Kota Tarakan memiliki kawasan pesisir yang rentan terhadap fenomena banjir pasang air laut (banjir rob). **FloodWatch IoT** dirancang sebagai antarmuka sistem telemetri pemantauan ketinggian air secara berkala guna mendukung mitigasi bencana di wilayah pesisir.
 
----
+Struktur semantik dokumen `index.html` terdiri dari:
 
-## 🚀 Cara Menjalankan Proyek di Laragon 5
-
-Ikuti langkah-langkah berikut untuk menjalankan proyek ini pada komputer lokal Anda:
-
-### 1. Salin Proyek ke Direktori Laragon
-
-Pastikan folder proyek `pemweb-obe` berada di dalam direktori `www` milik Laragon Anda.
-
-> [!NOTE]
-> Jalur direktori default biasanya berada di: `C:\laragon\www\pemweb-obe`
-
-### 2. Jalankan Server Laragon
-
-1. Buka aplikasi **Laragon 5**.
-2. Klik tombol **"Start All"** untuk menjalankan layanan Apache (Web Server) dan MySQL.
-
-### 3. Akses Melalui Browser
-
-Buka browser favorit Anda dan akses proyek menggunakan salah satu tautan berikut:
-
-- **URL Lokal (Default Host):**
-  ```text
-  http://localhost/pemweb-obe/
-  ```
-- **URL Lokal (Auto Virtual Host - jika aktif):**
-  ```text
-  http://pemweb-obe.test
-  ```
+1. **Header & Aksesibilitas Awal**: Memuat _skip link_ aksesibilitas (`#main`), penjenamaan logo berbasis link relatif, heading utama `<h1>`, serta `<nav>` penunjuk section.
+2. **Overview Sistem (`#about`)**: Deskripsi tujuan instrumen mitigasi pesisir dan diagram alir sensor pendeteksi muka air.
+3. **Telemetri & Node Lapangan (`#layanan`)**: Visualisasi grafik tren pasang surut 24 jam serta kartu telemetri node sensor aktif menggunakan elemen `<article>` mandiri.
+4. **Pelaporan Kejadian Lapangan (`#kontak`)**: Formulir interaktif warga untuk melaporkan genangan lokal dengan binding eksplisit pasangan atribut `label for` dan `input id`.
+5. **Footer**: Informasi hak cipta dan identitas kelembagaan institusi.
 
 ---
 
-## 🌐 URL Akses Lokal
+## ♿ Tabel Checklist Aksesibilitas Dasar
 
-- Utama: [http://localhost/pemweb-obe/](http://localhost/pemweb-obe/)
+| Parameter Aksesibilitas  | Implementasi pada FloodWatch IoT                                                                                                                        | Status Verifikasi |
+| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------- |
+| **Atribut `lang`**       | Mendeklarasikan `<html lang="id">` pada elemen root untuk kompatibilitas aksen pembaca layar (_screen reader_).                                         | Terpenuhi         |
+| **Hierarki Heading**     | Terstruktur linier tanpa melompati level: `1x <h1>` (judul sistem), `3x <h2>` (tiap section), dan `3x <h3>` (tiap unit artikel sensor).                 | Terpenuhi         |
+| **Atribut `alt` Gambar** | Deskripsi kontekstual informatif terpasang pada diagram arsitektur dan grafik telemetri; atribut kosong (`alt=""`) digunakan khusus elemen dekoratif.   | Terpenuhi         |
+| **Label Form**           | Seluruh kontrol input (`text`, `email`, `select`, `textarea`) terikat secara programatik dengan `<label>` menggunakan atribut `for` dan `id`.           | Terpenuhi         |
+| **Teks Link Deskriptif** | Tersedia skip-link menuju konten utama (`#main`) dan menu navigasi dengan penamaan fungsi yang spesifik, menghindari teks generik ("klik di sini").     | Terpenuhi         |
+| **Navigasi Keyboard**    | Seluruh tautan dan kontrol formulir dapat ditelusuri urut menggunakan tombol `Tab` dan dieksekusi dengan `Enter` tanpa jebakan fokus (_keyboard trap_). | Terpenuhi         |
+
+---
+
+## 📁 Struktur Direktori Proyek
+
+```text
+pemweb-obe/
+├── asset/
+│   ├── arsitektur_iot.png
+│   ├── grafik_tren_air.png
+│   └── status_node_lingkas.png
+├── docs/
+│   ├── sitemap_wireframe.png
+│   └── screenshot_localhost.png
+├── index.html
+└── README.md
+```
