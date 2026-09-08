@@ -1,63 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="website monitoring iot ketinggian air dan banjir rob">
-    <title>Floodwatch IoT - monitoring ketinggian air</title>
+    <meta name="description" content="Floodwatch IoT: Sistem Monitoring Ketinggian Air dan Peringatan Dini Banjir Rob Pesisir Tarakan">
+    <title>Floodwatch IoT - Monitoring Ketinggian Air dan Banjir Rob</title>
 </head>
 <body>
-    <header>
-        <a href="http://localhost/pemweb-obe/">
-            <img src="logo.png" alt="Beranda utama Floodwatch Iot">
-        </a>
-        <h1>Floodwatch IoT - Monitoring Ketinggiran air</h1>
 
-        <nav aria-label="Navigasi utama">
-            <a href="#about">Overview</a>
-            <a href="#layanan">Sensor & data</a>
-            <a href="#kontak">Kontak Darurat</a>
+    <header>
+        <a href="#main">Lewati ke konten utama</a>
+        <h1>Floodwatch IoT</h1>
+        <nav aria-label="Navigasi Utama">
+            <a href="#overview-sistem">Overview Sistem</a>
+            <a href="#telemetri-sensor">Telemetri Sensor</a>
+            <a href="#lapor-banjir">Lapor Banjir</a>
         </nav>
     </header>
 
-    <main>
-        <section id="about">
-            <h2>Overview Sistem</h2>
-            <p>Sistem pemantauan ketinggian air dan peringatan dini banjir rob berbasis IoT di wilayah pesisir</p>
-            
-            <img src="diargram-sensor.png" alt="Diagram arsitektur Sensor ultrasonic ketinggian air berbasis IoT">
-            <img src="wave-divider.png" alt="">
-        </section>
-
-        <section id="layanan">
-            <h2>Data Sensor Ketinggian Air</h2>
-
-            <img src="grafik-ketinggian.png" alt="Grafik pemantauan tren ketinggian air laut dalam 24 jam terakhir">
+    <main id="main">
+        <!-- Section 1: Overview Sistem -->
+        <section id="overview-sistem">
+            <h2>Overview &amp; Arsitektur Sistem</h2>
+            <p>Platform monitoring muka air laut berbasis sensor telemetri secara real-time guna mitigasi bencana banjir rob di wilayah pesisir.</p>
 
             <article>
-                <h3>Sensor node pesisir 01</h3>
-                <p>Status: Aktif | Ketinggian Air: 120 cm | Status: Siaga II</p>
+                <h3>Topologi Jaringan Sensor Pesisir</h3>
+                <img src="asset/arsitektur_iot.png" alt="Diagram arsitektur transmisi data sensor ultrasonik menuju mikrokontroler dan gateway cloud">
+                <p>Node sensor terdistribusi di dermaga dan muara sungai menggunakan transmisi nirkabel LoRaWAN.</p>
+                <p>Status Infrastruktur: Aktif Beroperasi</p>
+                <a href="#telemetri-sensor">Periksa Status Node</a>
             </article>
-
-            <img src="pattern-bg.png" alt="">
         </section>
 
-        <section id="kontak">
-            <h2>Kontak darurat & Laporan</h2>
+        <!-- Section 2: Data Telemetri & Node Lapangan -->
+        <section id="telemetri-sensor">
+            <h2>Data Sensor Ketinggian Air Terkini</h2>
+            <p>Pembaruan berkala tinggi permukaan air laut dari stasiun pengamatan pantai timur dan barat Pulau Tarakan.</p>
 
-            <form action="#" method="POST">
-                <p>
-                    <label for="email">Email Pelapor: </label>
-                    <input type="email" id="email" name="email" required>
-                </p>
-                <p>
-                    <button type="submit">Kirim Laporan</button>
-                </p>
+            <article>
+                <h3>Stasiun Pengamatan 01 - Juata Laut</h3>
+                <p>Lokasi: Muara Pesisir Utara | Frekuensi Update: 5 Menit Sekali</p>
+                <img src="asset/grafik_tren_air.png" alt="Grafik kenaikan kurva muka air pasang 24 jam terakhir di Stasiun Juata">
+                <p>Tinggi Muka Air: 145 cm</p>
+                <p>Status Peringatan: Siaga II (Waspada Pasang Maksimum)</p>
+            </article>
+
+            <article>
+                <h3>Stasiun Pengamatan 02 - Lingkas Ujung</h3>
+                <p>Lokasi: Area Pelabuhan Perikanan | Frekuensi Update: 5 Menit Sekali</p>
+                <img src="asset/status_node_lingkas.png" alt="Diagram status instrumen sensor daya baterai dan sinyal di Stasiun Lingkas Ujung">
+                <p>Tinggi Muka Air: 85 cm</p>
+                <p>Status Peringatan: Aman (Kondisi Surut Normal)</p>
+            </article>
+        </section>
+
+        <!-- Section 3: Formulir Pelaporan Lapangan -->
+        <section id="lapor-banjir">
+            <h2>Lapor Kejadian Banjir Rob</h2>
+            <p>Kirimkan informasi genangan air di lingkungan Anda untuk pemetaan titik banjir aktual dan verifikasi data lapangan.</p>
+
+            <form action="#lapor-banjir" method="POST">
+                <label for="nama-pelapor">Nama Lengkap:</label>
+                <input id="nama-pelapor" name="nama_pelapor" type="text" required>
+                <br><br>
+
+                <label for="email-pelapor">Alamat Email:</label>
+                <input id="email-pelapor" name="email_pelapor" type="email" required>
+                <br><br>
+
+                <label for="zona-lokasi">Wilayah Genangan:</label>
+                <select id="zona-lokasi" name="zona_lokasi" required>
+                    <option value="">-- Pilih Wilayah Pesisir --</option>
+                    <option value="juata">Kawasan Pesisir Juata Laut</option>
+                    <option value="lingkas">Lingkas Ujung &amp; Pelabuhan</option>
+                    <option value="mamburungan">Pesisir Mamburungan</option>
+                    <option value="sebengkok">Kawasan Rendah Sebengkok</option>
+                </select>
+                <br><br>
+
+                <label for="keterangan-kondisi">Kondisi Luapan Air:</label>
+                <textarea id="keterangan-kondisi" name="keterangan_kondisi" rows="3" required></textarea>
+                <br><br>
+
+                <button type="submit">Kirim Laporan Lapangan</button>
             </form>
         </section>
     </main>
+
     <footer>
-        <p>&copy; 2026 Floodwatch IoT - Teknik Komputer UBT</p>
+        <p>&copy; 2026 Floodwatch IoT - Sistem Monitoring Pesisir Teknik Komputer UBT</p>
     </footer>
 
 </body>
