@@ -5,90 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Floodwatch IoT: Sistem Monitoring Ketinggian Air dan Peringatan Dini Banjir Rob Pesisir Tarakan">
     <title>Floodwatch IoT - Monitoring Ketinggian Air dan Banjir Rob</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <header>
-        <a href="#main">Lewati ke konten utama</a>
-        <h1>Floodwatch IoT</h1>
-        <nav aria-label="Navigasi Utama">
+    <header class="site-header container">
+        <a href="#main" class="skip-link">Lewati ke konten utama</a>
+        <h1 class="brand-title">Floodwatch IoT</h1>
+        <nav class="site-nav" aria-label="Navigasi Utama">
             <a href="#overview-sistem">Overview Sistem</a>
             <a href="#telemetri-sensor">Telemetri Sensor</a>
             <a href="#lapor-banjir">Lapor Banjir</a>
         </nav>
     </header>
 
-    <main id="main">
-        <!-- Section 1: Overview Sistem -->
-        <section id="overview-sistem">
-            <h2>Overview &amp; Arsitektur Sistem</h2>
-            <p>Platform monitoring muka air laut berbasis sensor telemetri secara real-time guna mitigasi bencana banjir rob di wilayah pesisir.</p>
+    <main id="main" class="container">
+        <!-- Section 1: Overview Sistem (Hero Section) -->
+        <section id="overview-sistem" class="section hero-section">
+            <div class="hero-content">
+                <h2 class="section-title hero-title">Overview &amp; Arsitektur Sistem</h2>
+                <p class="section-desc hero-desc">Platform monitoring muka air laut berbasis sensor telemetri secara real-time guna mitigasi bencana banjir rob di wilayah pesisir Tarakan.</p>
+                <div class="hero-actions">
+                    <a href="#telemetri-sensor" class="btn-link">Pantau Telemetri Real-time</a>
+                    <a href="#lapor-banjir" class="btn-link btn-secondary">Lapor Kejadian Banjir</a>
+                </div>
+            </div>
 
-            <article>
-                <h3>Topologi Jaringan Sensor Pesisir</h3>
-                <img src="asset/arsitektur_iot.png" alt="Diagram arsitektur transmisi data sensor ultrasonik menuju mikrokontroler dan gateway cloud">
-                <p>Node sensor terdistribusi di dermaga dan muara sungai menggunakan transmisi nirkabel LoRaWAN.</p>
-                <p>Status Infrastruktur: Aktif Beroperasi</p>
-                <a href="#telemetri-sensor">Periksa Status Node</a>
-            </article>
+            <div class="hero-card">
+                <article class="card">
+                    <h3>Topologi Jaringan Sensor Pesisir</h3>
+                    <img src="asset/arsitektur_iot.png" alt="Diagram arsitektur transmisi data sensor ultrasonik menuju mikrokontroler dan gateway cloud">
+                    <p>Node sensor terdistribusi di dermaga dan muara sungai menggunakan transmisi nirkabel LoRaWAN.</p>
+                    <p class="status-badge active">Status Infrastruktur: Aktif Beroperasi</p>
+                </article>
+            </div>
         </section>
 
-        <!-- Section 2: Data Telemetri & Node Lapangan -->
-        <section id="telemetri-sensor">
-            <h2>Data Sensor Ketinggian Air Terkini</h2>
-            <p>Pembaruan berkala tinggi permukaan air laut dari stasiun pengamatan pantai timur dan barat Pulau Tarakan.</p>
+        <!-- Section 2: Data Telemetri & Node Lapangan (Latihan 1: CSS Grid 1 & 3 Kolom) -->
+        <section id="telemetri-sensor" class="section">
+            <h2 class="section-title">Data Sensor Ketinggian Air Terkini (Latihan 1 - Grid Responsif)</h2>
+            <p class="section-desc">Pembaruan berkala tinggi permukaan air laut dari stasiun pengamatan (1 kolom pada mobile &amp; 3 kolom pada desktop).</p>
 
-            <article>
-                <h3>Stasiun Pengamatan 01 - Juata Laut</h3>
-                <p>Lokasi: Muara Pesisir Utara | Frekuensi Update: 5 Menit Sekali</p>
-                <img src="asset/grafik_tren_air.png" alt="Grafik kenaikan kurva muka air pasang 24 jam terakhir di Stasiun Juata">
-                <p>Tinggi Muka Air: 145 cm</p>
-                <p>Status Peringatan: Siaga II (Waspada Pasang Maksimum)</p>
-            </article>
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Stasiun 01 - Juata Laut</h3>
+                    <p class="card-sub">Lokasi: Muara Pesisir Utara | Frekuensi: 5 Menit</p>
+                    <img src="asset/grafik_tren_air.png" alt="Grafik kenaikan kurva muka air pasang 24 jam terakhir di Stasiun Juata">
+                    <p>Tinggi Muka Air: <strong>145 cm</strong></p>
+                    <p class="status-badge warning">Siaga II (Waspada Pasang)</p>
+                </article>
 
-            <article>
-                <h3>Stasiun Pengamatan 02 - Lingkas Ujung</h3>
-                <p>Lokasi: Area Pelabuhan Perikanan | Frekuensi Update: 5 Menit Sekali</p>
-                <img src="asset/status_node_lingkas.png" alt="Diagram status instrumen sensor daya baterai dan sinyal di Stasiun Lingkas Ujung">
-                <p>Tinggi Muka Air: 85 cm</p>
-                <p>Status Peringatan: Aman (Kondisi Surut Normal)</p>
-            </article>
+                <article class="card">
+                    <h3>Stasiun 02 - Lingkas Ujung</h3>
+                    <p class="card-sub">Lokasi: Area Pelabuhan | Frekuensi: 5 Menit</p>
+                    <img src="asset/status_node_lingkas.png" alt="Diagram status instrumen sensor daya baterai dan sinyal di Stasiun Lingkas Ujung">
+                    <p>Tinggi Muka Air: <strong>85 cm</strong></p>
+                    <p class="status-badge safe">Aman (Surut Normal)</p>
+                </article>
+
+                <article class="card">
+                    <h3>Stasiun 03 - Mamburungan</h3>
+                    <p class="card-sub">Lokasi: Pesisir Selatan | Frekuensi: 5 Menit</p>
+                    <img src="asset/arsitektur_iot.png" alt="Diagram status instrumen sensor di Stasiun Mamburungan">
+                    <p>Tinggi Muka Air: <strong>110 cm</strong></p>
+                    <p class="status-badge warning">Siaga III (Waspada)</p>
+                </article>
+            </div>
         </section>
 
         <!-- Section 3: Formulir Pelaporan Lapangan -->
-        <section id="lapor-banjir">
-            <h2>Lapor Kejadian Banjir Rob</h2>
-            <p>Kirimkan informasi genangan air di lingkungan Anda untuk pemetaan titik banjir aktual dan verifikasi data lapangan.</p>
+        <section id="lapor-banjir" class="section">
+            <h2 class="section-title">Lapor Kejadian Banjir Rob</h2>
+            <p class="section-desc">Kirimkan informasi genangan air di lingkungan Anda untuk pemetaan titik banjir aktual dan verifikasi data lapangan.</p>
 
-            <form action="#lapor-banjir" method="POST">
-                <label for="nama-pelapor">Nama Lengkap:</label>
-                <input id="nama-pelapor" name="nama_pelapor" type="text" required>
-                <br><br>
+            <form action="#lapor-banjir" method="POST" class="report-form">
+                <div class="form-group">
+                    <label for="nama-pelapor">Nama Lengkap:</label>
+                    <input id="nama-pelapor" name="nama_pelapor" type="text" required>
+                </div>
 
-                <label for="email-pelapor">Alamat Email:</label>
-                <input id="email-pelapor" name="email_pelapor" type="email" required>
-                <br><br>
+                <div class="form-group">
+                    <label for="email-pelapor">Alamat Email:</label>
+                    <input id="email-pelapor" name="email_pelapor" type="email" required>
+                </div>
 
-                <label for="zona-lokasi">Wilayah Genangan:</label>
-                <select id="zona-lokasi" name="zona_lokasi" required>
-                    <option value="">-- Pilih Wilayah Pesisir --</option>
-                    <option value="juata">Kawasan Pesisir Juata Laut</option>
-                    <option value="lingkas">Lingkas Ujung &amp; Pelabuhan</option>
-                    <option value="mamburungan">Pesisir Mamburungan</option>
-                    <option value="sebengkok">Kawasan Rendah Sebengkok</option>
-                </select>
-                <br><br>
+                <div class="form-group">
+                    <label for="zona-lokasi">Wilayah Genangan:</label>
+                    <select id="zona-lokasi" name="zona_lokasi" required>
+                        <option value="">-- Pilih Wilayah Pesisir --</option>
+                        <option value="juata">Kawasan Pesisir Juata Laut</option>
+                        <option value="lingkas">Lingkas Ujung &amp; Pelabuhan</option>
+                        <option value="mamburungan">Pesisir Mamburungan</option>
+                        <option value="sebengkok">Kawasan Rendah Sebengkok</option>
+                    </select>
+                </div>
 
-                <label for="keterangan-kondisi">Kondisi Luapan Air:</label>
-                <textarea id="keterangan-kondisi" name="keterangan_kondisi" rows="3" required></textarea>
-                <br><br>
+                <div class="form-group">
+                    <label for="keterangan-kondisi">Kondisi Luapan Air:</label>
+                    <textarea id="keterangan-kondisi" name="keterangan_kondisi" rows="3" required></textarea>
+                </div>
 
-                <button type="submit">Kirim Laporan Lapangan</button>
+                <button type="submit" class="btn-submit">Kirim Laporan Lapangan</button>
             </form>
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer container">
         <p>&copy; 2026 Floodwatch IoT - Sistem Monitoring Pesisir Teknik Komputer UBT</p>
     </footer>
 
