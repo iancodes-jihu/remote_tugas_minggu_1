@@ -20,8 +20,8 @@ try {
         sendJsonResponse(['error' => 'Format data tidak valid.'], 400);
     }
 
-    $configuredKey = getenv('INGEST_KEY');
-    if (is_string($configuredKey) && $configuredKey !== '') {
+    $configuredKey = getEnvValue('INGEST_KEY');
+    if ($configuredKey !== '') {
         $providedKey = (string) ($payload['key'] ?? ($_SERVER['HTTP_X_INGEST_KEY'] ?? ''));
         if (!hash_equals($configuredKey, $providedKey)) {
             sendJsonResponse(['error' => 'Kunci autentikasi perangkat tidak valid.'], 401);
@@ -80,5 +80,5 @@ try {
     sendJsonResponse(['error' => 'Payload JSON tidak valid.'], 400);
 } catch (Throwable $error) {
     error_log('Floodwatch Ingest API: ' . $error->getMessage());
-    sendJsonResponse(['error' => 'Gagal menyimpan data sensor ke database.'], 503);
+    sendJsonResponse(describeDatabaseError($error), 503);
 }

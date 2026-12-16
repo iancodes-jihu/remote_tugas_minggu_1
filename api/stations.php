@@ -157,5 +157,5 @@ try {
     ]);
 } catch (Throwable $error) {
     error_log('Floodwatch API: ' . $error->getMessage());
-    sendJsonResponse(['error' => 'Database belum tersedia atau konfigurasi belum benar.'], 503);
+    sendJsonResponse(describeDatabaseError($error), 503);
 }
