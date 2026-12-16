@@ -1,60 +1,51 @@
-# FloodWatch IoT - Sistem Monitoring Ketinggian Air & Peringatan Dini Banjir Rob
+# Floodwatch IoT
 
-Repositori ini memuat berkas Milestone Proyek Individu Pertemuan 2 untuk Mata Kuliah **Pemrograman Web (26TJ453127)**, Program Studi Sarjana Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan. Proyek berfokus pada penyusunan struktur dokumen HTML5 semantik murni, hierarki heading logis, keterhubungan form masukan, pemenuhan aksesibilitas dasar (WCAG), serta penerapan Git flow.
+Dashboard web simulasi pemantauan banjir pesisir dan muka air laut di Tarakan. Aplikasi menggunakan HTML semantik, CSS responsif, dan JavaScript ES Modules tanpa framework atau proses build.
 
----
+## Menjalankan aplikasi
 
-## 📚 Identitas Mahasiswa
+1. Letakkan folder proyek di direktori web Laragon, misalnya `C:\laragon\www\pemweb-obe`.
+2. Jalankan Apache melalui Laragon.
+3. Buka `http://localhost/pemweb-obe/`.
 
-| Parameter          | Keterangan                                                       |
-| :----------------- | :--------------------------------------------------------------- |
-| **Mata Kuliah**    | Pemrograman Web (26TJ453127)                                     |
-| **Nama Mahasiswa** | Muhammad Andrian Syukur Ramadhan                                 |
-| **NPM**            | 2440304014                                                       |
-| **Program Studi**  | Sarjana Teknik Komputer                                          |
-| **Milestone**      | Tugas 2 - Struktur Halaman Proyek Individu & Aksesibilitas Dasar |
-| **Status Uji**     | Terverifikasi di Localhost & Selesai                             |
+Embed Google Maps memerlukan koneksi internet. Data sensor dan riwayat gelombang pada proyek ini merupakan data simulasi, bukan telemetri perangkat lapangan.
 
----
+## Tampilan dashboard
 
-## 📝 Deskripsi & Konteks Proyek
+- **Ringkasan Sistem** — KPI ketinggian air, kecepatan aliran, risiko, gelombang, tren muka air, ringkasan stasiun, dan pengaturan batas siaga.
+- **Stasiun & Sensor** — kartu interaktif untuk Juata Laut, Lingkas Ujung, dan Mamburungan. Memilih kartu memperbarui detail sensor dan peta lokasi.
+- **Peta & Grafik Gelombang** — tabel rata-rata gelombang bulanan dan grafik batang yang dibuat dari dataset tabel yang sama.
+- **Log Aktivitas** — ringkasan pembacaan dan notifikasi tiap stasiun.
 
-Kota Tarakan memiliki kawasan pesisir yang rentan terhadap fenomena banjir pasang air laut (banjir rob). **FloodWatch IoT** dirancang sebagai antarmuka sistem telemetri pemantauan ketinggian air secara berkala guna mendukung mitigasi bencana di wilayah pesisir.
+Batas siaga dapat diatur dari 50 hingga 500 cm dengan kelipatan 10 cm. Status ringkasan menjadi waspada saat pembacaan tertinggi mencapai 80% dari batas, dan siaga saat batas tercapai. Batas ini, tab aktif, dan stasiun terpilih disimpan pada `localStorage` agar pilihan pulih setelah halaman dimuat ulang. Nilai ini hanya preferensi antarmuka, bukan informasi sensitif.
 
-Struktur semantik dokumen `index.html` terdiri dari:
-
-1. **Header & Aksesibilitas Awal**: Memuat _skip link_ aksesibilitas (`#main`), penjenamaan logo berbasis link relatif, heading utama `<h1>`, serta `<nav>` penunjuk section.
-2. **Overview Sistem (`#about`)**: Deskripsi tujuan instrumen mitigasi pesisir dan diagram alir sensor pendeteksi muka air.
-3. **Telemetri & Node Lapangan (`#layanan`)**: Visualisasi grafik tren pasang surut 24 jam serta kartu telemetri node sensor aktif menggunakan elemen `<article>` mandiri.
-4. **Pelaporan Kejadian Lapangan (`#kontak`)**: Formulir interaktif warga untuk melaporkan genangan lokal dengan binding eksplisit pasangan atribut `label for` dan `input id`.
-5. **Footer**: Informasi hak cipta dan identitas kelembagaan institusi.
-
----
-
-## ♿ Tabel Checklist Aksesibilitas Dasar
-
-| Parameter Aksesibilitas  | Implementasi pada FloodWatch IoT                                                                                                                        | Status Verifikasi |
-| :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------ | :---------------- |
-| **Atribut `lang`**       | Mendeklarasikan `<html lang="id">` pada elemen root untuk kompatibilitas aksen pembaca layar (_screen reader_).                                         | Terpenuhi         |
-| **Hierarki Heading**     | Terstruktur linier tanpa melompati level: `1x <h1>` (judul sistem), `3x <h2>` (tiap section), dan `3x <h3>` (tiap unit artikel sensor).                 | Terpenuhi         |
-| **Atribut `alt` Gambar** | Deskripsi kontekstual informatif terpasang pada diagram arsitektur dan grafik telemetri; atribut kosong (`alt=""`) digunakan khusus elemen dekoratif.   | Terpenuhi         |
-| **Label Form**           | Seluruh kontrol input (`text`, `email`, `select`, `textarea`) terikat secara programatik dengan `<label>` menggunakan atribut `for` dan `id`.           | Terpenuhi         |
-| **Teks Link Deskriptif** | Tersedia skip-link menuju konten utama (`#main`) dan menu navigasi dengan penamaan fungsi yang spesifik, menghindari teks generik ("klik di sini").     | Terpenuhi         |
-| **Navigasi Keyboard**    | Seluruh tautan dan kontrol formulir dapat ditelusuri urut menggunakan tombol `Tab` dan dieksekusi dengan `Enter` tanpa jebakan fokus (_keyboard trap_). | Terpenuhi         |
-
----
-
-## 📁 Struktur Direktori Proyek
+## Berkas utama
 
 ```text
-pemweb-obe/
-├── asset/
-│   ├── arsitektur_iot.png
-│   ├── grafik_tren_air.png
-│   └── status_node_lingkas.png
-├── docs/
-│   ├── sitemap_wireframe.png
-│   └── screenshot_localhost.png
-├── index.html
-└── README.md
+index.html       Struktur halaman dan panel navigasi
+css/styles.css   Tema terang dan layout responsif
+js/app.js        Data simulasi, render DOM, navigasi, dan interaksi
 ```
+
+Seluruh konten dinamis dibuat menggunakan DOM API (`createElement`, `textContent`, `append`, dan `replaceChildren`); tidak menggunakan `innerHTML`.
+
+## Menghubungkan MySQL di InfinityFree
+
+Dashboard mengambil daftar stasiun, pembacaan terbaru, dan riwayat gelombang dari `api/stations.php`. Jika API belum bisa terhubung, halaman tetap berjalan memakai data simulasi.
+
+1. Di InfinityFree, buat database lewat **MySQL Databases**. Catat hostname MySQL, nama database lengkap, username, dan password yang ditampilkan panel. Jangan gunakan `localhost` kecuali panel secara khusus menyebutkannya.
+2. Buka phpMyAdmin untuk database tersebut, pilih **Import**, lalu unggah `database.sql` dari proyek ini. Berkas itu membuat tabel dan mengisi data contoh; berkas ini tidak membuat database hosting.
+3. Salin `.env.example` menjadi `.env`, lalu isi `DB_HOST`, `DB_NAME`, `DB_USER`, dan `DB_PASSWORD` sesuai informasi MySQL dari panel. `.env` diabaikan Git dan dilindungi agar tidak bisa diunduh langsung.
+4. Unggah berkas proyek ke `htdocs`/`public_html` hosting, termasuk `.env` yang sudah diisi dan direktori `api`. Pastikan `.htaccess` ikut diunggah agar `.env` tidak dapat diakses melalui URL.
+5. Buka `https://domain-anda/api/stations.php`. Jika berhasil, responsnya berupa JSON daftar stasiun; dashboard akan menampilkan status **MySQL terhubung**.
+
+Data yang disertakan adalah data contoh praktikum. Ganti atau tambahkan baris `sensor_readings` dan `wave_history` dengan data sensor Anda setelah impor. Jangan pernah mengirim password database melalui chat atau mengunggah `.env` ke repositori publik.
+
+## Membuka tampilan tertentu
+
+Tambahkan parameter `view` pada URL untuk membuka satu panel secara langsung, misalnya saat mengimpor tampilan satu per satu ke HTML to Figma:
+
+- `?view=overview` — Ringkasan Sistem
+- `?view=stations` — Stasiun & Sensor
+- `?view=waves` — Peta & Grafik Gelombang
+- `?view=logs` — Log Aktivitas

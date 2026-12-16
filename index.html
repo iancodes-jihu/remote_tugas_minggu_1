@@ -1,119 +1,277 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Floodwatch IoT: Sistem Monitoring Ketinggian Air dan Peringatan Dini Banjir Rob Pesisir Tarakan">
-    <title>Floodwatch IoT - Monitoring Ketinggian Air dan Banjir Rob</title>
-    <link rel="stylesheet" href="css/styles.css">
+    <meta name="description" content="Floodwatch IoT memantau ketinggian air, kondisi stasiun pesisir, dan tren gelombang di Tarakan.">
+    <meta name="theme-color" content="#f4f7f8">
+    <title>Floodwatch IoT | Monitoring Pesisir Tarakan</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+    <link rel="stylesheet" href="css/styles.css?v=2">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+    <script type="module" src="js/app.js?v=2"></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Lewati ke konten utama</a>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#main" aria-label="Floodwatch IoT, Ringkasan Sistem">
+                <span class="brand-mark" aria-hidden="true">F</span>
+                <span>
+                    <strong>Floodwatch <span>IoT</span></strong>
+                    <small>Pemantauan pesisir Tarakan</small>
+                </span>
+            </a>
 
-    <header class="site-header container">
-        <a href="#main" class="skip-link">Lewati ke konten utama</a>
-        <h1 class="brand-title">Floodwatch IoT</h1>
-        <nav class="site-nav" aria-label="Navigasi Utama">
-            <a href="#overview-sistem">Overview Sistem</a>
-            <a href="#telemetri-sensor">Telemetri Sensor</a>
-            <a href="#lapor-banjir">Lapor Banjir</a>
-        </nav>
-    </header>
-
-    <main id="main" class="container">
-        <!-- Section 1: Overview Sistem (Hero Section) -->
-        <section id="overview-sistem" class="section hero-section">
-            <div class="hero-content">
-                <h2 class="section-title hero-title">Overview &amp; Arsitektur Sistem</h2>
-                <p class="section-desc hero-desc">Platform monitoring muka air laut berbasis sensor telemetri secara real-time guna mitigasi bencana banjir rob di wilayah pesisir Tarakan.</p>
-                <div class="hero-actions">
-                    <a href="#telemetri-sensor" class="btn-link">Pantau Telemetri Real-time</a>
-                    <a href="#lapor-banjir" class="btn-link btn-secondary">Lapor Kejadian Banjir</a>
-                </div>
+            <div class="system-status" aria-label="Status sistem">
+                <span class="status-pulse" id="status-pulse" aria-hidden="true"></span>
+                <span><strong id="system-mode">Menghubungkan database...</strong><small id="station-count">Memuat stasiun</small></span>
+                <span class="status-divider" aria-hidden="true"></span>
+                <span id="connection-label" class="connection-label"><span class="connection-dot" aria-hidden="true"></span> Memuat data</span>
             </div>
 
-            <div class="hero-card">
-                <article class="card">
-                    <h3>Topologi Jaringan Sensor Pesisir</h3>
-                    <img src="asset/arsitektur_iot.png" alt="Diagram arsitektur transmisi data sensor ultrasonik menuju mikrokontroler dan gateway cloud">
-                    <p>Node sensor terdistribusi di dermaga dan muara sungai menggunakan transmisi nirkabel LoRaWAN.</p>
-                    <p class="status-badge active">Status Infrastruktur: Aktif Beroperasi</p>
-                </article>
+            <div class="header-meta">
+                <div>
+                    <span class="meta-label">PEMBARUAN TERAKHIR</span>
+                    <time id="live-timestamp">Memuat waktu...</time>
+                </div>
+                <button id="refresh-data-btn" class="refresh-button" type="button" title="Muat ulang data sensor terbaru">↻ Segarkan</button>
+                <span id="mode-badge" class="demo-badge"><span aria-hidden="true">●</span> SIMULASI</span>
             </div>
-        </section>
+        </header>
 
-        <!-- Section 2: Data Telemetri & Node Lapangan (Latihan 1: CSS Grid 1 & 3 Kolom) -->
-        <section id="telemetri-sensor" class="section">
-            <h2 class="section-title">Data Sensor Ketinggian Air Terkini (Latihan 1 - Grid Responsif)</h2>
-            <p class="section-desc">Pembaruan berkala tinggi permukaan air laut dari stasiun pengamatan (1 kolom pada mobile &amp; 3 kolom pada desktop).</p>
-
-            <div class="card-grid">
-                <article class="card">
-                    <h3>Stasiun 01 - Juata Laut</h3>
-                    <p class="card-sub">Lokasi: Muara Pesisir Utara | Frekuensi: 5 Menit</p>
-                    <img src="asset/grafik_tren_air.png" alt="Grafik kenaikan kurva muka air pasang 24 jam terakhir di Stasiun Juata">
-                    <p>Tinggi Muka Air: <strong>145 cm</strong></p>
-                    <p class="status-badge warning">Siaga II (Waspada Pasang)</p>
-                </article>
-
-                <article class="card">
-                    <h3>Stasiun 02 - Lingkas Ujung</h3>
-                    <p class="card-sub">Lokasi: Area Pelabuhan | Frekuensi: 5 Menit</p>
-                    <img src="asset/status_node_lingkas.png" alt="Diagram status instrumen sensor daya baterai dan sinyal di Stasiun Lingkas Ujung">
-                    <p>Tinggi Muka Air: <strong>85 cm</strong></p>
-                    <p class="status-badge safe">Aman (Surut Normal)</p>
-                </article>
-
-                <article class="card">
-                    <h3>Stasiun 03 - Mamburungan</h3>
-                    <p class="card-sub">Lokasi: Pesisir Selatan | Frekuensi: 5 Menit</p>
-                    <img src="asset/arsitektur_iot.png" alt="Diagram status instrumen sensor di Stasiun Mamburungan">
-                    <p>Tinggi Muka Air: <strong>110 cm</strong></p>
-                    <p class="status-badge warning">Siaga III (Waspada)</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Section 3: Formulir Pelaporan Lapangan -->
-        <section id="lapor-banjir" class="section">
-            <h2 class="section-title">Lapor Kejadian Banjir Rob</h2>
-            <p class="section-desc">Kirimkan informasi genangan air di lingkungan Anda untuk pemetaan titik banjir aktual dan verifikasi data lapangan.</p>
-
-            <form action="#lapor-banjir" method="POST" class="report-form">
-                <div class="form-group">
-                    <label for="nama-pelapor">Nama Lengkap:</label>
-                    <input id="nama-pelapor" name="nama_pelapor" type="text" required>
+        <div class="workspace">
+            <aside class="sidebar">
+                <p class="sidebar-label">MENU MONITORING</p>
+                <nav class="view-nav" aria-label="Navigasi dashboard" role="tablist" aria-orientation="vertical">
+                    <button class="nav-tab is-active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="view-overview" data-view="overview">
+                        <span class="nav-icon" aria-hidden="true">▦</span> Ringkasan Sistem
+                    </button>
+                    <button class="nav-tab" id="tab-stations" type="button" role="tab" aria-selected="false" aria-controls="view-stations" data-view="stations" tabindex="-1">
+                        <span class="nav-icon" aria-hidden="true">⌖</span> Stasiun &amp; Sensor
+                    </button>
+                    <button class="nav-tab" id="tab-waves" type="button" role="tab" aria-selected="false" aria-controls="view-waves" data-view="waves" tabindex="-1">
+                        <span class="nav-icon" aria-hidden="true">∿</span> Peta &amp; Grafik Gelombang
+                    </button>
+                    <button class="nav-tab" id="tab-logs" type="button" role="tab" aria-selected="false" aria-controls="view-logs" data-view="logs" tabindex="-1">
+                        <span class="nav-icon" aria-hidden="true">≡</span> Log Aktivitas
+                    </button>
+                </nav>
+                <div class="sidebar-footer">
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span><strong id="sidebar-mode-title">Menunggu koneksi</strong><small id="sidebar-mode-subtitle">Memeriksa API...</small></span>
                 </div>
+            </aside>
 
-                <div class="form-group">
-                    <label for="email-pelapor">Alamat Email:</label>
-                    <input id="email-pelapor" name="email_pelapor" type="email" required>
-                </div>
+            <main id="main" class="main-content">
+                <section class="view-panel is-visible" id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+                    <div class="page-heading">
+                        <div>
+                            <p class="eyebrow">PUSAT PEMANTAUAN PESISIR TARAKAN</p>
+                            <h1>Ringkasan Sistem</h1>
+                            <p class="page-subtitle">Kondisi muka air dan aktivitas sensor di seluruh stasiun pesisir Tarakan.</p>
+                        </div>
+                        <span id="overview-data-badge" class="updated-label"><span class="live-dot" aria-hidden="true"></span> Memuat sumber data</span>
+                    </div>
 
-                <div class="form-group">
-                    <label for="zona-lokasi">Wilayah Genangan:</label>
-                    <select id="zona-lokasi" name="zona_lokasi" required>
-                        <option value="">-- Pilih Wilayah Pesisir --</option>
-                        <option value="juata">Kawasan Pesisir Juata Laut</option>
-                        <option value="lingkas">Lingkas Ujung &amp; Pelabuhan</option>
-                        <option value="mamburungan">Pesisir Mamburungan</option>
-                        <option value="sebengkok">Kawasan Rendah Sebengkok</option>
-                    </select>
-                </div>
+                    <section class="metrics-grid" aria-label="Metrik utama pemantauan">
+                        <article class="metric-card">
+                            <div class="metric-topline">
+                                <span class="metric-icon cyan-icon" aria-hidden="true">↕</span>
+                                <span class="metric-context">MUKA AIR TERTINGGI</span>
+                                <span id="highest-water-trend" class="trend-pill trend-steady">→ Stabil</span>
+                            </div>
+                            <p class="metric-value"><span id="highest-water-level">138</span> <span>cm</span></p>
+                            <p class="metric-note" id="highest-water-note">Lingkas Ujung · batas siaga 150 cm</p>
+                            <div class="meter-track" id="water-level-meter" role="meter" aria-label="Ketinggian air tertinggi dibandingkan batas siaga" aria-valuemin="0" aria-valuenow="138" aria-valuemax="150"><span></span></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-topline"><span class="metric-icon blue-icon" aria-hidden="true">≈</span><span class="metric-context">KECEPATAN ALIRAN</span></div>
+                            <p class="metric-value"><span id="avg-flow-rate">0.44</span> <span>m/s</span></p>
+                            <p class="metric-note" id="avg-flow-note">Arus <strong class="text-cyan">stabil</strong> · rata-rata stasiun</p>
+                            <div class="mini-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-topline"><span class="metric-icon amber-icon" id="risk-metric-icon" aria-hidden="true">!</span><span class="metric-context">STATUS RISIKO</span></div>
+                            <p class="risk-status risk-caution" id="risk-status" aria-live="polite"><span class="risk-dot" aria-hidden="true"></span><span id="risk-status-label">Waspada</span></p>
+                            <p class="metric-note" id="risk-status-note">Lingkas Ujung mendekati batas siaga</p>
+                            <div class="risk-scale" id="risk-scale" aria-hidden="true"><span></span><span></span><span></span></div>
+                        </article>
+                        <article class="metric-card">
+                            <div class="metric-topline"><span class="metric-icon amber-icon" aria-hidden="true">∿</span><span class="metric-context">TINGGI GELOMBANG</span></div>
+                            <p class="metric-value"><span id="max-wave-height">1.2</span> <span>m</span></p>
+                            <p class="metric-note" id="max-wave-note">Kategori <strong>sedang</strong> · Lingkas Ujung</p>
+                            <div class="wave-sparkline" aria-hidden="true"><svg viewBox="0 0 220 36" preserveAspectRatio="none"><path id="wave-sparkline-path" d="M0 22 C16 22 17 16 32 18 S49 27 64 22 S80 12 96 17 S112 26 128 21 S144 14 160 19 S178 26 192 20 S208 16 220 18"></path></svg></div>
+                        </article>
+                    </section>
 
-                <div class="form-group">
-                    <label for="keterangan-kondisi">Kondisi Luapan Air:</label>
-                    <textarea id="keterangan-kondisi" name="keterangan_kondisi" rows="3" required></textarea>
-                </div>
+                    <section class="panel threshold-panel" aria-labelledby="threshold-title">
+                        <div class="threshold-copy">
+                            <p class="layer-label">PENGATURAN PERINGATAN</p>
+                            <h2 id="threshold-title">Batas siaga muka air</h2>
+                            <p>Atur ambang untuk ringkasan risiko dan garis batas grafik. Status berubah menjadi waspada saat air mencapai 80% dari batas.</p>
+                        </div>
+                        <form id="threshold-form" class="threshold-form">
+                            <label for="threshold-input">Batas siaga (cm)</label>
+                            <div class="threshold-input-row">
+                                <input id="threshold-input" name="threshold" type="number" min="50" max="500" step="10" value="150" required>
+                                <button type="submit">Simpan batas</button>
+                            </div>
+                            <p class="threshold-feedback" id="threshold-feedback" role="status" aria-live="polite">Batas awal 150 cm</p>
+                        </form>
+                    </section>
 
-                <button type="submit" class="btn-submit">Kirim Laporan Lapangan</button>
-            </form>
-        </section>
-    </main>
+                    <section class="panel chart-panel" aria-labelledby="overview-chart-title">
+                        <div class="section-heading chart-heading-row">
+                            <div><p class="layer-label">PEMBACAAN SENSOR</p><h2 id="overview-chart-title">Tren Muka Air</h2></div>
+                            <div class="chart-controls">
+                                <label class="inline-select-label" for="overview-station-select">
+                                    <span>Stasiun</span>
+                                    <select id="overview-station-select" aria-label="Pilih stasiun untuk grafik tren muka air"></select>
+                                </label>
+                                <span id="overview-chart-period" class="chart-period">Riwayat terbaru · Juata Laut</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="legend-line water-line"></i> Ketinggian air</span>
+                            <span><i class="legend-line caution-line"></i> <span id="legend-caution-label">Batas siaga 150 cm</span></span>
+                            <span><i class="legend-line critical-line"></i> <span id="legend-critical-label">Batas kritis 200 cm</span></span>
+                        </div>
+                        <div id="water-chart-wrap" class="water-chart-wrap"></div>
+                        <p id="overview-chart-footnote" class="chart-footnote"><span class="live-dot" aria-hidden="true"></span> Pembacaan sensor berkala · WITA</p>
+                    </section>
 
-    <footer class="site-footer container">
-        <p>&copy; 2026 Floodwatch IoT - Sistem Monitoring Pesisir Teknik Komputer UBT</p>
-    </footer>
+                    <section class="panel overview-stations" aria-labelledby="overview-stations-title">
+                        <div class="section-heading"><div><p class="layer-label">NODE AKTIF</p><h2 id="overview-stations-title">Status Stasiun</h2></div><button class="text-button" type="button" data-navigate="stations">Lihat semua stasiun →</button></div>
+                        <div id="overview-station-list" class="overview-station-grid"></div>
+                    </section>
+                </section>
 
-    <script type="module" src="js/app.js"></script>
+                <section class="view-panel" id="view-stations" role="tabpanel" aria-labelledby="tab-stations" tabindex="0" hidden>
+                    <div class="page-heading">
+                        <div><p class="eyebrow">NODE PEMANTAUAN PESISIR</p><h1>Stasiun &amp; Sensor</h1><p class="page-subtitle">Pantau sebaran seluruh titik sensor di peta, lihat telemetri, atau uji kirim data pembacaan baru.</p></div>
+                        <span id="stations-total-badge" class="station-count">3 stasiun terdaftar</span>
+                    </div>
+
+                    <section class="panel multi-map-panel" aria-labelledby="multi-map-title">
+                        <div class="section-heading">
+                            <div><p class="layer-label">PETA SEBARAN NODE</p><h2 id="multi-map-title">Sebaran Stasiun Pesisir Tarakan</h2></div>
+                            <div class="map-status-legend">
+                                <span><i class="legend-dot dot-normal"></i> Normal</span>
+                                <span><i class="legend-dot dot-caution"></i> Waspada</span>
+                                <span><i class="legend-dot dot-alert"></i> Siaga</span>
+                            </div>
+                        </div>
+                        <div id="coastal-map" class="coastal-map" role="region" aria-label="Peta interaktif seluruh stasiun pesisir Tarakan"></div>
+                        <p id="coastal-map-note" class="chart-footnote">Klik penanda stasiun pada peta untuk melihat detail dan mengirim data uji.</p>
+                    </section>
+
+                    <section class="station-grid" id="station-grid" aria-label="Daftar stasiun pemantauan"></section>
+                    <section class="panel station-detail" id="station-detail" aria-live="polite" aria-labelledby="station-detail-title"></section>
+
+                    <section class="panel simulator-panel" aria-labelledby="simulator-title">
+                        <div class="section-heading">
+                            <div>
+                                <p class="layer-label">UJI TELEMETRI SENSOR</p>
+                                <h2 id="simulator-title">Simulasi Kirim Data Sensor</h2>
+                            </div>
+                            <div class="preset-group" aria-label="Preset kondisi uji">
+                                <button type="button" class="preset-btn" data-preset="normal">Contoh Normal</button>
+                                <button type="button" class="preset-btn" data-preset="caution">Contoh Waspada</button>
+                                <button type="button" class="preset-btn" data-preset="alert">Contoh Siaga</button>
+                            </div>
+                        </div>
+                        <p class="simulator-intro">Gunakan formulir ini untuk mengirim data sensor baru ke database (atau simulasi lokal jika offline) dan memantau pembaruan otomatis pada grafik, peta, serta log aktivitas.</p>
+                        <form id="ingest-form" class="ingest-form">
+                            <div class="ingest-grid">
+                                <label class="form-field" for="ingest-station">
+                                    <span>Stasiun Target</span>
+                                    <select id="ingest-station" name="stationId" required></select>
+                                </label>
+                                <label class="form-field" for="ingest-level">
+                                    <span>Muka Air (cm)</span>
+                                    <input id="ingest-level" name="levelCm" type="number" min="0" max="600" step="1" value="140" required>
+                                </label>
+                                <label class="form-field" for="ingest-flow">
+                                    <span>Kecepatan Aliran (m/s)</span>
+                                    <input id="ingest-flow" name="flowMs" type="number" min="0" max="10" step="0.01" value="0.52" required>
+                                </label>
+                                <label class="form-field" for="ingest-wave">
+                                    <span>Tinggi Gelombang (m)</span>
+                                    <input id="ingest-wave" name="waveM" type="number" min="0" max="15" step="0.1" value="1.1" required>
+                                </label>
+                            </div>
+                            <div class="ingest-actions">
+                                <button id="ingest-submit-btn" type="submit" class="primary-button">Kirim Pembacaan Sensor</button>
+                                <p id="ingest-feedback" class="threshold-feedback" role="status" aria-live="polite"></p>
+                            </div>
+                        </form>
+                    </section>
+                </section>
+
+                <section class="view-panel" id="view-waves" role="tabpanel" aria-labelledby="tab-waves" tabindex="0" hidden>
+                    <div class="page-heading">
+                        <div><p class="eyebrow">ANALISIS KONDISI LAUT</p><h1>Peta &amp; Grafik Gelombang</h1><p class="page-subtitle">Bandingkan riwayat bulanan tinggi gelombang untuk stasiun terpilih.</p></div>
+                        <label class="select-control" for="wave-station-select">STASIUN
+                            <select id="wave-station-select" aria-label="Pilih stasiun untuk grafik gelombang"></select>
+                        </label>
+                    </div>
+                    <section class="panel history-panel" aria-labelledby="history-chart-title">
+                        <div class="section-heading"><div><p class="layer-label">DATA HISTORIS</p><h2 id="history-chart-title">Tren Tinggi Gelombang</h2></div><span class="chart-period">Meter (m) · rata-rata bulanan</span></div>
+                        <div id="wave-chart" class="history-chart" role="img" aria-label="Grafik tinggi gelombang berdasarkan data tabel"></div>
+                    </section>
+                    <section class="panel history-panel" aria-labelledby="history-table-title">
+                        <div class="section-heading"><div><p class="layer-label">DATA SUMBER VISUALISASI</p><h2 id="history-table-title">Riwayat Bulanan</h2></div><span id="history-station-name" class="chart-period"></span></div>
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="visually-hidden">Data historis rata-rata tinggi gelombang per bulan</caption>
+                                <thead><tr><th scope="col">BULAN</th><th scope="col">TINGGI GELOMBANG (M)</th><th scope="col">KONDISI</th></tr></thead>
+                                <tbody id="wave-history-body"></tbody>
+                            </table>
+                        </div>
+                        <p class="data-disclaimer">Grafik batang dirender otomatis mengikuti baris riwayat gelombang pada tabel di atas.</p>
+                    </section>
+                </section>
+
+                <section class="view-panel" id="view-logs" role="tabpanel" aria-labelledby="tab-logs" tabindex="0" hidden>
+                    <div class="page-heading">
+                        <div><p class="eyebrow">MONITORING EVENT</p><h1>Log Aktivitas</h1><p class="page-subtitle">Riwayat pembacaan sensor dan notifikasi sistem di seluruh stasiun.</p></div>
+                        <span id="log-live-badge" class="log-live"><span class="live-dot" aria-hidden="true"></span> Live log</span>
+                    </div>
+                    <section class="panel logs-panel" aria-labelledby="logs-title">
+                        <div class="section-heading logs-heading-bar">
+                            <div><p class="layer-label">EVENT TERBARU</p><h2 id="logs-title">Riwayat Sistem</h2></div>
+                            <div class="log-toolbar">
+                                <label class="inline-select-label" for="log-station-filter">
+                                    <span>Stasiun</span>
+                                    <select id="log-station-filter" aria-label="Filter log berdasarkan stasiun">
+                                        <option value="all">Semua stasiun</option>
+                                    </select>
+                                </label>
+                                <label class="inline-select-label" for="log-status-filter">
+                                    <span>Status</span>
+                                    <select id="log-status-filter" aria-label="Filter log berdasarkan status">
+                                        <option value="all">Semua status</option>
+                                        <option value="Normal">Normal</option>
+                                        <option value="Waspada">Waspada</option>
+                                        <option value="Siaga">Siaga</option>
+                                    </select>
+                                </label>
+                                <button id="export-logs-csv" class="secondary-button" type="button">↓ Unduh CSV</button>
+                            </div>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <caption class="visually-hidden">Riwayat pembacaan sensor dan notifikasi</caption>
+                                <thead><tr><th scope="col">WAKTU (WITA)</th><th scope="col">STASIUN / SENSOR</th><th scope="col">PEMBACAAN</th><th scope="col">NOTIFIKASI SISTEM</th><th scope="col">STATUS</th></tr></thead>
+                                <tbody id="activity-log-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </section>
+                <footer class="site-footer">Floodwatch IoT <span>·</span> Pemantauan pesisir Tarakan berbasis sensor &amp; telemetri web.</footer>
+            </main>
+        </div>
+    </div>
 </body>
 </html>
